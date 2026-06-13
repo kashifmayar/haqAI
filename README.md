@@ -15,7 +15,15 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000)
 
-No API key required — HaqAI runs in **local mode** using the built-in knowledge base (real demo, zero cost).
+### Deploy for hackathon (GitHub + Vercel + Devpost)
+
+**Full guide:** [docs/HACKATHON_DEPLOY.md](docs/HACKATHON_DEPLOY.md)
+
+1. Create repo on GitHub → `git push -u origin main`
+2. Import repo on [vercel.com](https://vercel.com) → add `GROQ_API_KEY` env var → Deploy
+3. Submit on Devpost with live URL + GitHub link
+
+No API key required locally — HaqAI runs in **local mode** using the built-in knowledge base (real demo, zero cost).
 
 For a **free live AI demo**, use [Groq](https://console.groq.com) (free tier, no credit card):
 
