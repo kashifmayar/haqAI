@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Menu, X, Scale } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { LanguageSwitcher } from "@/components/language-switcher";
 import { cn } from "@/lib/utils";
 
 const navLinks = [
@@ -19,15 +20,17 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/80">
-      <div className="container mx-auto flex h-16 items-center justify-between px-4">
-        <Link href="/" className="flex items-center gap-2 font-bold text-haq-blue">
+      <div className="container mx-auto flex h-16 items-center justify-between gap-4 px-4">
+        <Link href="/" className="flex shrink-0 items-center gap-2 font-bold text-haq-blue">
           <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-haq-green text-white">
             <Scale className="h-5 w-5" />
           </div>
-          <span className="text-xl">Haq<span className="text-haq-green">AI</span></span>
+          <span className="text-xl">
+            Haq<span className="text-haq-green">AI</span>
+          </span>
         </Link>
 
-        <nav className="hidden items-center gap-1 md:flex">
+        <nav className="hidden items-center gap-1 lg:flex">
           {navLinks.map((link) => (
             <Link
               key={link.href}
@@ -37,13 +40,18 @@ export function Header() {
               {link.label}
             </Link>
           ))}
-          <Button asChild size="sm" className="ml-2">
-            <Link href="/ask">Get Help Now</Link>
-          </Button>
         </nav>
 
+        <div className="hidden items-center gap-2 md:flex">
+          <LanguageSwitcher />
+          <Button asChild size="sm">
+            <Link href="/ask">Get Help Now</Link>
+          </Button>
+        </div>
+
         <button
-          className="md:hidden"
+          type="button"
+          className="lg:hidden"
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label="Toggle menu"
         >
@@ -51,12 +59,7 @@ export function Header() {
         </button>
       </div>
 
-      <div
-        className={cn(
-          "border-t bg-white md:hidden",
-          mobileOpen ? "block" : "hidden"
-        )}
-      >
+      <div className={cn("border-t bg-white lg:hidden", mobileOpen ? "block" : "hidden")}>
         <nav className="container mx-auto flex flex-col gap-1 px-4 py-4">
           {navLinks.map((link) => (
             <Link
@@ -68,6 +71,9 @@ export function Header() {
               {link.label}
             </Link>
           ))}
+          <div className="mt-2">
+            <LanguageSwitcher className="w-full justify-center" />
+          </div>
           <Button asChild className="mt-2">
             <Link href="/ask" onClick={() => setMobileOpen(false)}>
               Get Help Now

@@ -3,13 +3,14 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
+import { LanguageProvider } from "@/contexts/language-context";
+import { SITE } from "@/lib/constants";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-geist-sans" });
 
 export const metadata: Metadata = {
-  title: "HaqAI — Your Citizen Rights Assistant for Pakistan",
-  description:
-    "AI-powered civic guidance for Pakistani citizens. Know your rights, find the right authority, and generate complaints — in simple language.",
+  title: SITE.title,
+  description: SITE.description,
   keywords: [
     "Pakistan",
     "citizen rights",
@@ -18,6 +19,7 @@ export const metadata: Metadata = {
     "passport",
     "labour rights",
     "civic tech",
+    "HaqAI",
   ],
 };
 
@@ -29,9 +31,11 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${inter.variable} font-sans`}>
-        <Header />
-        <main className="min-h-[calc(100vh-4rem)]">{children}</main>
-        <Footer />
+        <LanguageProvider>
+          <Header />
+          <main className="min-h-[calc(100vh-4rem)]">{children}</main>
+          <Footer />
+        </LanguageProvider>
       </body>
     </html>
   );
